@@ -1,0 +1,10 @@
+LinkGo Voice/VendorAccess.plist
+*.xcuserstate
+xcuserdata/
+DerivedData/
+.build/
+.DS_Store
+__pycache__/
+*.p12
+*.p8
+*.mobileprovision
