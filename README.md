@@ -1,6 +1,8 @@
-# LinkGo Voice for iOS 1.0 (3)
+# Link*Go* Voice for iOS
 
-LinkGo Voice is a SIP calling app for iPhone and iPad. It connects a business extension to a PBX and uses CallKit and PushKit for managed incoming calls.
+**Version 1.0** · Build 3
+
+Link*Go* Voice is a SIP calling app for iPhone and iPad. It connects a business extension to a PBX and uses CallKit and PushKit for managed incoming calls.
 
 Copyright © 2026 Phonetel, Inc. and contributors. The combined iOS application is free software under the GNU Affero General Public License, version 3. You may use, study, modify and redistribute it under those terms. It is supplied without warranty to the extent permitted by law. See `COPYING`. Keep all notices and identify your changes and their dates when distributing modified versions. Separate components retain their respective licensing terms.
 
@@ -16,7 +18,7 @@ See the [client license](COPYING) and [component notices](THIRD-PARTY-NOTICES.tx
 
 1. Use macOS with Xcode 27.3 or a compatible version that understands the `project.xcproj` format, an iOS SDK, Git and Python 3. The minimum deployment target is iOS 17.0.
 2. In this directory, run `python3 configure_vendor.py` if you want to choose a local passcode for advanced settings. This securely prompts twice and generates `LinkGo Voice/VendorAccess.plist`. It contains a local verifier. Without this optional file the advanced settings stay locked. Choose your own code. Keep the generated file private. Vendor Mode is a local UI preference and grants no server permissions.
-3. Open `LinkGo Voice.xcodeproj`, select the LinkGo Voice scheme and resolve Swift packages with the supplied `Package.resolved`. Xcode downloads the pinned Linphone SDK binary artifacts. To compile for the simulator without signing, use the command below. To install a modified build on an iPhone or iPad, select your Apple team, choose an available app identifier and provision the capabilities in Xcode. Sign with your own identity.
+3. Open `LinkGo Voice.xcodeproj`, select the `LinkGo Voice` scheme and resolve Swift packages with the supplied `Package.resolved`. Xcode downloads the pinned Linphone SDK binary artifacts. To compile for the simulator without signing, use the command below. To install a modified build on an iPhone or iPad, select your Apple team, choose an available app identifier and provision the capabilities in Xcode. Sign with your own identity.
 4. For local logic checks, run `zsh check-swift.zsh`. They cover both Release and Debug, including environment selection. A simulator can exercise the interface. Real calls require a provisioned SIP account. Managed incoming calls require a matching gateway configuration, APNs topic, provider credentials, device, signing profile and entitlement. Debug uses sandbox and App Store distribution uses production.
 
 ```sh
@@ -49,6 +51,6 @@ The project uses Apple's SDKs and system libraries. Personal credentials, Apple 
 
 ## Release 1.0 build 3 • December 28, 2026
 
-The privacy link now points to the combined service terms and app privacy notice. The keypad places the Paste button beside the prompt so the text stays visible. The keypad and account setup explain that the LinkGo Voice calling service requires a Link Solutions customer account. Service eligibility does not change your rights in the source code. The app uses the same direct SIP and managed enrollment paths. The source screen includes support contact information.
+The privacy link now points to the combined service terms and app privacy notice. The keypad places the Paste button beside the prompt so the text stays visible. The keypad and account setup explain that the Link*Go* Voice calling service requires a Link Solutions customer account. Service eligibility does not change your rights in the source code. The app uses the same direct SIP and managed enrollment paths. The source screen includes support contact information.
 
-The deployment-specific sandbox pairing identifier in the source template has been replaced with a fictional value for privacy. If migrating your own historical debug-only pairing, set ManagedPairing.pilotID in LinkGo Voice/Models/SipModels.swift to the public SIP ID for your own deployment. This identity is unused by production pairing. No live passwords or private signing materials are required to build from source.
+The deployment-specific sandbox pairing identifier in the source template has been replaced with a fictional value for privacy. If migrating your own historical debug-only pairing, set ManagedPairing.pilotID in `LinkGo Voice/Models/SipModels.swift` to the public SIP ID for your own deployment. This identity is unused by production pairing. No live passwords or private signing materials are required to build from source.
