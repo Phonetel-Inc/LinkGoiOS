@@ -17,7 +17,7 @@ struct RecentsView: View {
                     ContentUnavailableView(
                         "No Recent Calls",
                         systemImage: "clock.arrow.circlepath",
-                        description: Text("Your outgoing, incoming, and missed LinkGo SIP calls will appear here.")
+                        description: Text("Your outgoing, incoming, and missed Link*Go* SIP calls will appear here.")
                     )
                 } else {
                     List {

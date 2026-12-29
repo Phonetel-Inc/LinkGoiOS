@@ -106,13 +106,12 @@ final class DiagnosticCaptureManager {
     }
 
     /// Returns a fresh WAV file path inside the active capture directory for Linphone `callParams.recordFile`.
-    func allocateCallRecordingFile(callLabel: String) -> URL? {
+    func allocateCallRecordingFile() -> URL? {
         lock.lock()
         defer { lock.unlock() }
         guard isActive, let dir = sessionDir else { return nil }
-        let safeLabel = callLabel.filter { $0.isLetter || $0.isNumber || $0 == "_" || $0 == "-" }
         let index = audioRecordingFiles.count + 1
-        let filename = String(format: "call_audio_%02d_%@.wav", index, safeLabel.isEmpty ? "call" : String(safeLabel.prefix(20)))
+        let filename = String(format: "call_audio_%02d.wav", index)
         let fileURL = dir.appendingPathComponent(filename)
         audioRecordingFiles.append(fileURL)
         return fileURL

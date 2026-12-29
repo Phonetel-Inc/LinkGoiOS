@@ -5,7 +5,7 @@ import UIKit
 
 private struct CustomerServiceNotice: View {
     var body: some View {
-        Label("LinkGo Voice calling requires an active Link Solutions customer account.",
+        Label("Link*Go* Voice calling requires an active Link Solutions customer account.",
               systemImage: "info.circle")
             .font(.subheadline)
             .fixedSize(horizontal: false, vertical: true)
@@ -115,8 +115,8 @@ struct AccountsSettingsView: View {
 
                     Toggle(isOn: $appState.busyOnCellularCall) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Auto-Busy LinkGo During Cell Calls")
-                            Text("Immediately reply 486 Busy Here to incoming LinkGo calls while you are on a regular cellular call.")
+                            Text("Auto-Busy Link*Go* During Cell Calls")
+                            Text("Immediately reply 486 Busy Here to incoming Link*Go* calls while you are on a regular cellular call.")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -139,7 +139,7 @@ struct AccountsSettingsView: View {
                     .pickerStyle(.segmented)
                 }
 
-                Section("About LinkGo Voice") {
+                Section("About Link*Go* Voice") {
                     NavigationLink {
                         LinkGoPrivacyView()
                     } label: {
@@ -636,7 +636,7 @@ struct AccountEditorView: View {
                                 .autocorrectionDisabled()
                         }
                         Stepper("Register Interval: \(draft.registerIntervalSec)s", value: $draft.registerIntervalSec, in: 30...3600, step: 30)
-                        Toggle("LinkGo gateway pilot", isOn: $linkGoGateway)
+                        Toggle("Link*Go* gateway pilot", isOn: $linkGoGateway)
                             .onChange(of: linkGoGateway) { _, enabled in
                                 if enabled { draft.enablePushWake = true }
                             }
@@ -899,7 +899,7 @@ struct ProvisioningReview: View {
                         Text("This account requires direct SIP. Incoming calls may be missed while the iPhone is locked.")
                     }
                     if account.linkGoGateway == true && account.enablePushWake {
-                        Text("This gateway will receive your iPhone’s VoIP push token over HTTPS so it can wake LinkGo for incoming calls. Only approve a gateway you trust.")
+                        Text("This gateway will receive your iPhone’s VoIP push token over HTTPS so it can wake Link*Go* for incoming calls. Only approve a gateway you trust.")
                     }
                     Text("Importing makes this your active line and registers it with the server shown above.")
                     if let errorMessage { Text(errorMessage).foregroundStyle(.red) }
@@ -1153,7 +1153,7 @@ struct QrScannerSheetView: View {
                     .foregroundStyle(Color("LinkPrimary"))
                 Text("Camera Access Needed")
                     .font(.headline)
-                Text("Allow camera access to scan a LinkGo provisioning QR code, or switch to From Photos / Paste Link above.")
+                Text("Allow camera access to scan a Link*Go* provisioning QR code, or switch to From Photos / Paste Link above.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -1193,7 +1193,7 @@ struct QrScannerSheetView: View {
                 .foregroundStyle(Color("LinkPrimary"))
             Text("Import QR Code Image")
                 .font(.headline)
-            Text("Choose a screenshot or saved LinkGo QR provisioning card from your Photo Library.")
+            Text("Choose a screenshot or saved Link*Go* QR provisioning card from your Photo Library.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

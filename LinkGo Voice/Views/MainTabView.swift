@@ -175,7 +175,7 @@ private struct LinkGoSharedTopBar: View {
                     .resizable()
                     .scaledToFit()
                     .frame(height: 28)
-                Text("LinkGo Voice")
+                Text("Link*Go* Voice")
                     .font(.headline.weight(.bold))
                     .foregroundStyle(Color("LinkOnSurface"))
             } else {

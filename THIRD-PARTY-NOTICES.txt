@@ -1,7 +1,7 @@
-LinkGo Voice for iOS 1.0 (3)
+LinkGo Voice for iOS 1.0 (4)
 Copyright © 2026 Phonetel, Inc. and contributors
 
-The combined iOS client is offered under the GNU Affero General Public License, version 3. The license for each component remains applicable to that component. This document includes the client license, the notices shipped in the app, and supplemental notices from the source distributions. The SDK includes optional features and development tools. Listing a component does not mean that the application enables that feature.
+The combined iOS client is offered under the GNU Affero General Public License, version 3. The license for each component remains applicable to that component. This document includes the client license, the third-party notices shipped in the app, and additional acknowledgments from the source distributions. The SDK includes optional features and development tools. Listing a component does not mean that the application enables that feature.
 
 Linphone SDK 5.5.49
 Native revision 2e0df66a7805a1ccb7f4e27dcc6c36de215069b1

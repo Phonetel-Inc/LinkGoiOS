@@ -14,7 +14,7 @@ struct LinkGoBrandHeader: View {
             }
             VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: 4) {
-                    Text("LinkGo")
+                    Text("Link*Go*")
                         .font(.headline.weight(.heavy))
                         .foregroundStyle(Color("LinkOnSurface"))
                     Text("Voice")

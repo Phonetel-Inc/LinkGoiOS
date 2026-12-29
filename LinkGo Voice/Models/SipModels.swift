@@ -140,11 +140,12 @@ struct ManagedPairing: Codable, Equatable {
     static let host = "push.connectedlink.net"
     static let gatewayIPv4 = "32.223.171.181"
     static let port = 15061
+    #if DEBUG
     // Public SIP ID assigned to the original 362 sandbox pairing. Its password stays in Keychain.
     static let pilotID = "lg00000000000000000000362"
-    #if DEBUG
     static let environment = "sandbox"
     #else
+    static let pilotID = ""  // The old sandbox account is never migrated in production.
     static let environment = "production"
     #endif
 

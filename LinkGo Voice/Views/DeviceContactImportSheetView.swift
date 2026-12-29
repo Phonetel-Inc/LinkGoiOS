@@ -44,7 +44,7 @@ struct DeviceContactImportSheetView: View {
                     ContentUnavailableView {
                         Label("Contacts Permission Needed", systemImage: "person.crop.circle.badge.exclamationmark")
                     } description: {
-                        Text("Allow Contacts access in iOS Settings to import or sync contacts into your LinkGo Voice directory.")
+                        Text("Allow Contacts access in iOS Settings to import or sync contacts into your Link*Go* Voice directory.")
                     } actions: {
                         Button("Open iOS Settings") {
                             if let url = URL(string: UIApplication.openSettingsURLString) {

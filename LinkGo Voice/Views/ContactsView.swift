@@ -28,7 +28,7 @@ struct ContactsView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Auto-Sync iPhone Contacts")
                                 .font(.subheadline.weight(.semibold))
-                            Text("Keep your LinkGo directory updated with new or edited phone contacts.")
+                            Text("Keep your Link*Go* directory updated with new or edited phone contacts.")
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }

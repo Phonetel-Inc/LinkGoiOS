@@ -1,12 +1,23 @@
 import SwiftUI
 
 struct LinkGoLicenseView: View {
+    private var sourceURL: URL? {
+        let releases = URL(string: "https://github.com/Phonetel-Inc/LinkGoiOS/releases")
+        guard let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String,
+              let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String else { return releases }
+        return releases?.appendingPathComponent("tag").appendingPathComponent("v\(version)-\(build)")
+    }
+
     var body: some View {
         List {
-            Section("LinkGo Voice") {
+            Section("Link*Go* Voice") {
                 Text("Copyright © 2026 Phonetel, Inc. and contributors")
-                Text("You may use, modify and redistribute LinkGo Voice under the GNU Affero General Public License version 3. It is provided without warranty, to the extent permitted by law.")
-                Text("You can request the corresponding source code and build instructions from support at no charge. Include the version and build shown under Accounts.")
+                Text("You may use, modify and redistribute Link*Go* Voice under the GNU Affero General Public License version 3. It is provided without warranty, to the extent permitted by law.")
+                if let sourceURL {
+                    Link("Download Source Code and Notices", destination: sourceURL)
+                }
+                Text("The download includes the app source, SDK source and build instructions for this release. You can also request a copy from support at no charge.")
+                Text("A Link Solutions customer account is required for the calling service. Your software license allows you to share and modify the app.")
                 if let mail = URL(string: "mailto:" + DiagnosticCaptureManager.supportEmail + "?subject=LinkGo%20Voice%20source%20code") {
                     Link("Request Source Code", destination: mail)
                 }
@@ -70,21 +81,21 @@ struct LinkGoPrivacyView: View {
                     }
                 }
             }
-            Section("How LinkGo uses your data") {
-                Text("LinkGo Voice connects your phone to your organization’s phone system. Your administrator can explain your organization’s call routing, billing and recording policies.")
+            Section("How Link*Go* uses your data") {
+                Text("Link*Go* Voice connects your phone to your organization’s phone system. Your administrator can explain your organization’s call routing, billing and recording policies.")
                 Text("The app stores your password in the iOS Keychain. It saves account settings, imported contacts, call history and preferences on this device.")
             }
             Section("Managed calling") {
-                Text("When you connect a managed line, LinkGo sends the server address, port, extension, login and password to ConnectedLink over HTTPS. The gateway retains the login to keep the line registered and routes calls and audio to your phone system.")
+                Text("When you connect a managed line, Link*Go* sends the server address, port, extension, login and password to ConnectedLink over HTTPS. The gateway retains the login to keep the line registered and routes calls and audio to your phone system.")
                 Text("The gateway stores a device token for incoming calls. It uses Apple’s push service to wake the app and may include caller information. Direct accounts use your configured provider instead.")
             }
             Section("Permissions and sharing") {
                 Text("The microphone carries your voice during calls. Camera access lets you scan setup codes. Contacts access lets you choose contacts to import. You can change these permissions in iPhone or iPad Settings.")
                 Text("An account QR code may contain your password. Only share it with someone authorized to use your line.")
-                Text("If you approve support recording, the diagnostic report may contain call audio, phone numbers, network details and logs. You decide whether to send it and who receives it.")
+                Text("If you approve support recording, it can include this call and later calls until you stop it. The report may contain audio, caller details, phone numbers, network details and logs. Obtain everyone’s permission before recording. You decide whether to send the report and who receives it.")
             }
             Section("Managing your information") {
-                Text("Removing a line from this device does not cancel your organization’s extension. Ask your administrator to remove a managed line from the gateway. For questions about your data or a support report, contact ConnectedLink.")
+                Text("Deleting the app or its local account leaves your managed line on the gateway. Ask your administrator to deactivate it. Contact support to request access, correction or deletion of your data.")
                 if let address = URL(string: "mailto:" + DiagnosticCaptureManager.supportEmail) {
                     Link(destination: address) {
                         Label(DiagnosticCaptureManager.supportEmail, systemImage: "envelope")

@@ -470,7 +470,13 @@ final class LinkGoViewModel: ObservableObject, CallKitVoipDelegate, LinphoneSipB
                 return "Setup changed. Please try again."
             }
             if status == 403 { return "Check your PBX address, port, extension and password. Your administrator can confirm the PBX address." }
-            if status == 409 { return "This line is assigned to a cordless phone or a different push environment. Contact your administrator." }
+            if status == 409 {
+                #if DEBUG
+                return "This Xcode Debug build uses sandbox push. For a production site, open the TestFlight or Release Testing build. For a sandbox site, check whether a SIP phone already uses this extension."
+                #else
+                return "Ask your administrator to check that the site uses production push and that this extension isn't assigned to a SIP phone."
+                #endif
+            }
             if status == 429 { return "Too many sign-in attempts. Wait a minute before trying again." }
             if status == 503 { return "LinkGo couldn’t confirm your PBX registration. Try again shortly." }
             guard status == 200, data.count <= 1024,
@@ -732,7 +738,7 @@ final class LinkGoViewModel: ObservableObject, CallKitVoipDelegate, LinphoneSipB
             CallKitAndPushManager.shared.reportOutgoingCall(uuid: callUUID, handle: target, displayName: displayName)
 
             let recordPath = self.isDiagnosticCapturing
-                ? self.diagnosticManager.allocateCallRecordingFile(callLabel: target)?.path
+                ? self.diagnosticManager.allocateCallRecordingFile()?.path
                 : nil
 
             let started = LinphoneSipBridge.shared.startCall(
@@ -775,7 +781,7 @@ final class LinkGoViewModel: ObservableObject, CallKitVoipDelegate, LinphoneSipB
         hasAnsweredCurrentIncomingCall = true
 
         let recordPath = isDiagnosticCapturing
-            ? diagnosticManager.allocateCallRecordingFile(callLabel: activeCall?.remoteDisplayName ?? "incoming")?.path
+            ? diagnosticManager.allocateCallRecordingFile()?.path
             : nil
 
         let ok = LinphoneSipBridge.shared.acceptIncomingCall(leg: activeCall?.sipLeg, recordFilePath: recordPath)
@@ -1106,7 +1112,7 @@ final class LinkGoViewModel: ObservableObject, CallKitVoipDelegate, LinphoneSipB
 
         // If a call is already active, start WAV recording immediately
         if let call = activeCall, call.state == .connected || call.state == .onHold {
-            if let path = diagnosticManager.allocateCallRecordingFile(callLabel: call.remoteDisplayName)?.path {
+            if let path = diagnosticManager.allocateCallRecordingFile()?.path {
                 LinphoneSipBridge.shared.startRecordingActiveCall(to: path)
             }
         }
@@ -1128,7 +1134,6 @@ final class LinkGoViewModel: ObservableObject, CallKitVoipDelegate, LinphoneSipB
         let accountSummary: String
         if let acc = activeAccount {
             accountSummary = """
-            Label: \(acc.label)
             SIP Address: \(acc.sipAddress)
             Auth User: \(acc.effectiveAuthUser)
             Outbound Proxy: \(acc.outboundProxy.isEmpty ? "(none)" : acc.outboundProxy)
@@ -1530,7 +1535,7 @@ final class LinkGoViewModel: ObservableObject, CallKitVoipDelegate, LinphoneSipB
 
             // 1. Auto-Busy during active regular cellular call
             if self.busyOnCellularCall && CallKitAndPushManager.shared.isExternalCellularCallActive {
-                self.appendLog(.sys, "Incoming SIP call from \(remoteDisplayName) auto-busied (cellular call active)")
+                self.appendLog(.sys, "Incoming SIP call auto-busied (cellular call active)")
                 LinphoneSipBridge.shared.declineIncomingCall(leg: leg)
                 self.logStandaloneMissedCall(remoteUri: remoteUri, displayName: remoteDisplayName, outcome: .declined)
                 return
@@ -1539,14 +1544,14 @@ final class LinkGoViewModel: ObservableObject, CallKitVoipDelegate, LinphoneSipB
             // 2. Enforce Call Availability (DND / Send to Voicemail / Schedules)
             switch self.callAvailabilityStatus.effectiveMode {
             case .sendToVoicemail:
-                self.appendLog(.sys, "Incoming SIP call from \(remoteDisplayName) sent to voicemail (486 Busy Here)")
+                self.appendLog(.sys, "Incoming SIP call sent to voicemail (486 Busy Here)")
                 LinphoneSipBridge.shared.declineIncomingCall(leg: leg)
                 self.logStandaloneMissedCall(remoteUri: remoteUri, displayName: remoteDisplayName, outcome: .declined)
                 return
 
             case .appDnd:
                 // App-only DND: leave SIP INVITE unanswered so desk phones & other registrations keep ringing!
-                self.appendLog(.sys, "Incoming SIP call from \(remoteDisplayName) silenced by App-Only DND (desk phone still rings)")
+                self.appendLog(.sys, "Incoming SIP call silenced by App-Only DND (desk phone still rings)")
                 self.logStandaloneMissedCall(remoteUri: remoteUri, displayName: remoteDisplayName, outcome: .noAnswer)
                 return
 
@@ -1674,7 +1679,7 @@ final class LinkGoViewModel: ObservableObject, CallKitVoipDelegate, LinphoneSipB
                     self.appendLog(.sys, "SIP \(statusCode) received — retrying outbound call with alternate dial-plan format: \(fallback)")
                     self.activeCall?.statusDetail = "Retrying as \(fallback)..."
                     let recordPath = self.isDiagnosticCapturing
-                        ? self.diagnosticManager.allocateCallRecordingFile(callLabel: fallback)?.path
+                        ? self.diagnosticManager.allocateCallRecordingFile()?.path
                         : nil
                     let started = LinphoneSipBridge.shared.startCall(
                         dialedTarget: fallback,

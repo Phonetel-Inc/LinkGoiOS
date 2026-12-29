@@ -86,7 +86,7 @@ struct CallAvailabilitySheetView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Do Not Disturb (App Only)")
                         .font(.subheadline.weight(.semibold))
-                    Text("Silences LinkGo Voice on this iPhone. Your desk phone and other extensions still ring normally.")
+                    Text("Silences Link*Go* Voice on this iPhone. Your desk phone and other extensions still ring normally.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }

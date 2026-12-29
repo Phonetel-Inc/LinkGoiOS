@@ -1,6 +1,6 @@
 # Link*Go* Voice for iOS
 
-**Version 1.0** · Build 3
+**Version 1.0** · Build 4
 
 Link*Go* Voice is a SIP calling app for iPhone and iPad. It connects a business extension to a PBX and uses CallKit and PushKit for managed incoming calls.
 
@@ -8,7 +8,7 @@ Copyright © 2026 Phonetel, Inc. and contributors. The combined iOS application 
 
 ## Source downloads
 
-[Download the source for version 1.0, build 3](https://github.com/Phonetel-Inc/LinkGoiOS/releases/tag/v1.0-3). The release includes the iOS project, native Linphone SDK sources, pinned submodule revisions, license notices and SHA-256 checksums. Download the five named release assets together. GitHub’s automatic source snapshots omit the separate native SDK archive.
+[Download the source for version 1.0, build 4](https://github.com/Phonetel-Inc/LinkGoiOS/releases/tag/v1.0-4). The release includes the iOS project, native Linphone SDK sources, pinned submodule revisions, license notices and SHA-256 checksums. Download the five named release assets together. GitHub’s automatic source snapshots omit the separate native SDK archive.
 
 To verify the downloads on macOS, open Terminal in the download folder and run `shasum -a 256 -c SHA256SUMS`. The four entries should each report `OK`.
 
@@ -49,8 +49,8 @@ cmake --build build-ios --config Release
 
 The project uses Apple's SDKs and system libraries. Personal credentials, Apple signing material and access to third-party phone systems are separate from the software. Set up your own account and service for a fork. Direct SIP is also available in account setup.
 
-## Release 1.0 build 3 • December 28, 2026
+## Release 1.0 build 4 • December 29, 2026
 
-The privacy link now points to the combined service terms and app privacy notice. The keypad places the Paste button beside the prompt so the text stays visible. The keypad and account setup explain that the Link*Go* Voice calling service requires a Link Solutions customer account. Service eligibility does not change your rights in the source code. The app uses the same direct SIP and managed enrollment paths. The source screen includes support contact information.
+Phonetel, Inc. updated the in-app source link to open the release for the installed build, bundled additional third-party notices and clarified the difference between the software license and service eligibility. Optional support captures use numbered audio files and omit the account label from the summary. This release also updates the Link*Go* wordmark and managed sign-in guidance. The previous source package remains available under [build 3](https://github.com/Phonetel-Inc/LinkGoiOS/releases/tag/v1.0-3).
 
 The deployment-specific sandbox pairing identifier in the source template has been replaced with a fictional value for privacy. If migrating your own historical debug-only pairing, set ManagedPairing.pilotID in `LinkGo Voice/Models/SipModels.swift` to the public SIP ID for your own deployment. This identity is unused by production pairing. No live passwords or private signing materials are required to build from source.

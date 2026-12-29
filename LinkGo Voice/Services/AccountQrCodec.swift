@@ -252,8 +252,9 @@ enum AccountQrCodec {
             ctx.fill(rect)
 
             // Header title
+            let titleFont = UIFont.systemFont(ofSize: 38, weight: .heavy)
             let titleAttrs: [NSAttributedString.Key: Any] = [
-                .font: UIFont.systemFont(ofSize: 38, weight: .heavy),
+                .font: titleFont,
                 .foregroundColor: UIColor.white
             ]
             let subtitleAttrs: [NSAttributedString.Key: Any] = [
@@ -265,9 +266,13 @@ enum AccountQrCodec {
                 .foregroundColor: UIColor(white: 0.78, alpha: 1.0)
             ]
 
-            let title = "LinkGo Voice" as NSString
-            let titleSize = title.size(withAttributes: titleAttrs)
-            title.draw(at: CGPoint(x: (cardSize.width - titleSize.width) / 2, y: 42), withAttributes: titleAttrs)
+            let title = NSMutableAttributedString(string: "LinkGo Voice", attributes: titleAttrs)
+            let descriptor = titleFont.fontDescriptor
+            if let italic = descriptor.withSymbolicTraits(descriptor.symbolicTraits.union(.traitItalic)) {
+                title.addAttribute(.font, value: UIFont(descriptor: italic, size: titleFont.pointSize),
+                                   range: (title.string as NSString).range(of: "Go"))
+            }
+            title.draw(at: CGPoint(x: (cardSize.width - title.size().width) / 2, y: 42))
 
             let sub = "SIP Account Provisioning QR" as NSString
             let subSize = sub.size(withAttributes: subtitleAttrs)
